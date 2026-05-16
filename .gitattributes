@@ -1,0 +1,9 @@
+* text=auto eol=lf
+
+*.png binary
+*.webp binary
+*.woff2 binary
+*.ico binary
+
+pnpm-lock.yaml linguist-generated=true -diff
+package-lock.json linguist-generated=true -diff
