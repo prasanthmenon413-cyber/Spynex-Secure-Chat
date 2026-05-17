@@ -2,6 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
+* { box-sizing: border-box; }
+
+.glow-green {
+  box-shadow: 0 0 20px rgba(79,255,176,0.3), 0 0 60px rgba(79,255,176,0.1);
+}
+.glow-text {
+  text-shadow: 0 0 20px rgba(79,255,176,0.5);
+}
+
 :root {
   color-scheme: dark;
   --safe-top: env(safe-area-inset-top);
