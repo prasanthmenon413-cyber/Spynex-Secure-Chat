@@ -1,14 +1,7 @@
 import { type PropsWithChildren } from 'react';
 
-/**
- * Global providers placeholder. Future phases will wrap children in:
- * - QueryProvider
- * - AuthProvider (Supabase)
- * - DexieProvider
- * - ZegoCallProvider
- *
- * Keep this thin and tree-shakeable.
- */
+import { ErrorBoundary } from './ErrorBoundary';
+
 export function Providers({ children }: PropsWithChildren) {
-  return <>{children}</>;
+  return <ErrorBoundary>{children}</ErrorBoundary>;
 }

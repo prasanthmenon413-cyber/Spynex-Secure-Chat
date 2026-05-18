@@ -24,8 +24,7 @@ export const useSessionStore = create<SessionState>((set) => ({
   user: null,
   error: null,
 
-  setUser: (user) =>
-    set({ user, status: user ? 'authenticated' : 'idle', error: null }),
+  setUser: (user) => set({ user, status: user ? 'authenticated' : 'idle', error: null }),
   setStatus: (status) => set({ status }),
   setError: (error) => set({ error, status: error ? 'error' : 'idle' }),
   reset: () => set({ status: 'idle', user: null, error: null }),

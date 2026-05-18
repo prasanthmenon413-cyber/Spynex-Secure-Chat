@@ -3,7 +3,7 @@ import { isDev } from '@lib/env';
 type LogArgs = readonly unknown[];
 
 function fmt(scope: string, level: string): string {
-  return `%c[SPYNEX]%c ${scope} %c${level}`;
+  return `%c[QYVEX]%c ${scope} %c${level}`;
 }
 
 const styles = {

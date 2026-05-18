@@ -2,16 +2,22 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router-dom';
 
+import { Providers } from '@app/providers';
 import { router } from '@routes/router';
+import { registerServiceWorker } from '@lib/pwa';
 import '@styles/globals.css';
 
 const rootEl = document.getElementById('root');
 if (!rootEl) {
-  throw new Error('SPYNEX: root element #root not found in index.html');
+  throw new Error('QYVEX: root element #root not found in index.html');
 }
+
+registerServiceWorker();
 
 createRoot(rootEl).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <Providers>
+      <RouterProvider router={router} />
+    </Providers>
   </StrictMode>,
 );

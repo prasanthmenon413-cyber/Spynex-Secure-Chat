@@ -1,23 +1,36 @@
-import { Outlet, ScrollRestoration } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect } from 'react';
+import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 import { AppShell } from '@app/AppShell';
+import { initializeApp } from '@app/initializeApp';
+import { pageTransition, pageVariants } from '@animations';
 import { useThemeBoot } from '@hooks/useThemeBoot';
+import { useViewport } from '@hooks/useViewport';
 
 export function App() {
+  const location = useLocation();
+  const prefersReducedMotion = useReducedMotion();
+
   useThemeBoot();
+  useViewport();
+
+  useEffect(() => {
+    void initializeApp();
+  }, []);
 
   return (
     <AppShell>
       <ScrollRestoration />
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key="route"
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="h-full w-full gpu"
+          key={location.pathname}
+          variants={prefersReducedMotion ? {} : pageVariants}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+          transition={pageTransition}
+          className="h-full min-h-0 w-full gpu"
         >
           <Outlet />
         </motion.div>

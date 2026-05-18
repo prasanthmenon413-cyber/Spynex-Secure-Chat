@@ -12,6 +12,7 @@ export function useThemeBoot(): void {
   useEffect(() => {
     const root = document.documentElement;
     root.classList.add('dark');
+    root.dataset['theme'] = 'qyvex-dark';
     root.style.colorScheme = 'dark';
 
     const mql = window.matchMedia('(prefers-reduced-motion: reduce)');
