@@ -1,46 +1,49 @@
-# SPYNEX
+# QYVEX
 
-> Futuristic, encrypted, privacy-first communication.
-> Military-grade. Cyberpunk minimal. AMOLED-first.
+> Privacy-focused realtime secure messaging PWA.
+> Session-inspired. Matte black. Cyan neon. Mobile-first.
 
-[![phase](https://img.shields.io/badge/phase-1.0%20scaffold-00E68A?style=flat-square&labelColor=0A0C10)](#roadmap)
-[![stack](https://img.shields.io/badge/stack-vite%20%2B%20react%20%2B%20ts-00E68A?style=flat-square&labelColor=0A0C10)](#stack)
+[![phase](https://img.shields.io/badge/phase-foundation-00E5FF?style=flat-square&labelColor=000000)](#roadmap)
+[![stack](https://img.shields.io/badge/stack-vite%20%2B%20react%20%2B%20ts-00E5FF?style=flat-square&labelColor=000000)](#stack)
 
 ---
 
 ## Stack
 
 - **Build / framework:** Vite, React 18, TypeScript (strict)
-- **Styling:** TailwindCSS, custom AMOLED theme, glassmorphism utilities
+- **Styling:** TailwindCSS, QYVEX token system, glassmorphism utilities
 - **Motion:** Framer Motion (cinematic easings, no bouncy curves)
-- **State:** Zustand (persisted UI store, ephemeral session store)
-- **Lists:** React Virtuoso (for chat virtualization in Phase 2)
-- **Backend:** Supabase JS client (lazy-initialized)
+- **State:** Zustand root store architecture
 - **Offline cache:** Dexie (IndexedDB) — ciphertext-only
-- **Calls:** WebRTC + ZegoCloud (Phase 3+)
+- **PWA:** vite-plugin-pwa, Workbox, installable manifest
 - **Lint / format:** ESLint flat config (typed), Prettier
 
 ## Folder layout
 
 ```
 src/
-  app/         # AppShell, providers, top-level <App />
-  routes/      # React Router v6 route tree
-  ui/          # Reusable primitives (Brand, NeonButton, GlassCard, …)
-  features/    # Vertical slices (chat, calls, vault, identity) — Phase 2+
-  stores/      # Zustand stores (uiStore, sessionStore)
-  services/    # External adapters (Supabase, Dexie)
+  animations/  # Framer Motion presets
+  app/         # AppShell, providers, initialization, error boundaries
+  assets/      # PNG brand assets
+  components/  # Reusable UI primitives
+  features/    # Vertical product slices
   hooks/       # Cross-cutting React hooks
-  lib/         # Utilities (cn, env, logger)
-  assets/      # PNG brand assets — logos, icons
+  layouts/     # Responsive shell and navigation layouts
+  lib/         # Utilities, env, PWA, Dexie
+  pages/       # Route-level screens
+  routes/      # React Router v6 route tree
+  shared/      # Cross-feature constants
+  stores/      # Zustand stores
   styles/      # globals.css + Tailwind layers
+  types/       # Shared TypeScript contracts
 ```
 
 Path aliases (configured in `tsconfig.app.json` + `vite.config.ts`):
 
 ```
-@app/*  @routes/*  @ui/*  @features/*  @stores/*
-@services/*  @hooks/*  @lib/*  @assets/*  @styles/*
+@app/*  @animations/*  @components/*  @layouts/*  @pages/*
+@routes/*  @shared/*  @features/*  @stores/*  @hooks/*
+@lib/*  @assets/*  @styles/*  @types/*
 ```
 
 ## Getting started
@@ -62,26 +65,24 @@ pnpm dev          # http://localhost:5173
 | `pnpm typecheck`  | `tsc -b --noEmit` across all project refs    |
 | `pnpm format`     | Prettier write `src/**`                      |
 
-## Brand rules (non-negotiable)
+## Foundation rules
 
-- AMOLED-first dark surfaces (`bg-ink-0`, `bg-ink-100`).
-- Neon **emerald** accent (`#00E68A`), edge lighting, glassmorphism.
-- **PNG logo assets only** — `src/assets/logo/spynex-icon.png` and
-  `src/assets/logo/spynex-wordmark.png`. Never SVG.
+- Matte black dark-only UI.
+- Neon cyan accent (`#00E5FF`), edge lighting, glassmorphism.
+- **PNG logo assets only** — `src/assets/logo/qyvex-icon.png` and
+  `src/assets/logo/qyvex-wordmark.png`. Never SVG.
 - Cinematic transitions (cubic-bezier `0.22, 1, 0.36, 1`). No bouncy curves.
 - 60fps target — GPU transforms, `will-change`, no layout thrash.
 
-Logo PNGs are generated via `scripts/generate_logos.py` so they remain
-reproducible and committed alongside source.
+Logo PNGs are generated via `scripts/generate_logos.py`.
 
 ## Roadmap
 
-- [x] **Phase 1.0** — Frontend scaffold, brand system, theme tokens
-- [ ] **Phase 1.1** — Auth flows (Supabase), device identity bootstrap
-- [ ] **Phase 2.0** — Encrypted messaging, Dexie cache, Virtuoso chat list
-- [ ] **Phase 3.0** — 1:1 calls (WebRTC), group calls (ZegoCloud)
-- [ ] **Phase 4.0** — Vault, key rotation, multi-device sync
+- [x] **Foundation** — PWA, routing, storage, stores, responsive shell
+- [ ] **Identity** — device keys, handles, recovery
+- [ ] **Messaging** — encrypted realtime communication
+- [ ] **QVEX mode** — hidden private-mode flows
 
 ## License
 
-Proprietary — © SPYNEX.
+Proprietary — © QYVEX.

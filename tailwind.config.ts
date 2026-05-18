@@ -4,57 +4,57 @@ const config: Config = {
   content: ['./index.html', './src/**/*.{ts,tsx}'],
   darkMode: 'class',
   theme: {
+    screens: {
+      xs: '360px',
+      mobile: '430px',
+      tablet: '768px',
+      desktop: '1024px',
+      wide: '1440px',
+      ultra: '1920px',
+    },
     extend: {
       colors: {
-        // AMOLED-first surfaces
-        ink: {
-          0: '#000000',
-          50: '#050608',
-          100: '#0A0C10',
-          200: '#0F1217',
-          300: '#13171E',
-          400: '#181D26',
-          500: '#1E2430',
-          600: '#272E3C',
-          700: '#323A4A',
-          800: '#3F4858',
-          900: '#525C6E',
+        background: 'rgb(var(--color-background) / <alpha-value>)',
+        surface: {
+          DEFAULT: 'rgb(var(--color-surface) / <alpha-value>)',
+          elevated: 'rgb(var(--color-surface-elevated) / <alpha-value>)',
+          muted: 'rgb(var(--color-surface-muted) / <alpha-value>)',
         },
-        // SPYNEX neon emerald
-        spynex: {
-          50: '#E6FFF5',
-          100: '#B8FFE3',
-          200: '#86FFCD',
-          300: '#4DFFB4',
-          400: '#1FFA9C',
-          500: '#00E68A',
-          600: '#00C575',
-          700: '#00A361',
-          800: '#00824D',
-          900: '#005E37',
-          DEFAULT: '#00E68A',
-          glow: '#3DFFB1',
-          deep: '#003E25',
+        card: 'rgb(var(--color-card) / <alpha-value>)',
+        border: {
+          DEFAULT: 'rgb(var(--color-border) / <alpha-value>)',
+          strong: 'rgb(var(--color-border-strong) / <alpha-value>)',
         },
-        edge: {
-          DEFAULT: 'rgba(0, 230, 138, 0.18)',
-          strong: 'rgba(0, 230, 138, 0.35)',
+        text: {
+          primary: 'rgb(var(--color-text-primary) / <alpha-value>)',
+          secondary: 'rgb(var(--color-text-secondary) / <alpha-value>)',
+          muted: 'rgb(var(--color-text-muted) / <alpha-value>)',
+          inverse: 'rgb(var(--color-text-inverse) / <alpha-value>)',
+        },
+        accent: {
+          DEFAULT: 'rgb(var(--color-accent) / <alpha-value>)',
+          soft: 'rgb(var(--color-accent-soft) / <alpha-value>)',
+          strong: 'rgb(var(--color-accent-strong) / <alpha-value>)',
+        },
+        glow: {
+          cyan: 'rgb(var(--color-glow-cyan) / <alpha-value>)',
+          deep: 'rgb(var(--color-glow-deep) / <alpha-value>)',
         },
       },
       backgroundImage: {
-        'spynex-radial':
-          'radial-gradient(1200px 600px at 50% -10%, rgba(0,230,138,0.10), transparent 60%), radial-gradient(800px 400px at 100% 110%, rgba(0,230,138,0.06), transparent 60%)',
+        'qyvex-radial':
+          'radial-gradient(1100px 620px at 50% -10%, rgba(0,229,255,0.12), transparent 62%), radial-gradient(760px 420px at 100% 100%, rgba(0,124,255,0.10), transparent 64%)',
         'glass-hl':
-          'linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.00) 35%, rgba(0,230,138,0.04) 100%)',
+          'linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.00) 35%, rgba(0,229,255,0.05) 100%)',
         'edge-line':
-          'linear-gradient(90deg, transparent, rgba(0,230,138,0.55), transparent)',
+          'linear-gradient(90deg, transparent, rgba(0,229,255,0.58), transparent)',
       },
       boxShadow: {
-        'glow-sm': '0 0 12px rgba(0, 230, 138, 0.25)',
-        'glow-md': '0 0 24px rgba(0, 230, 138, 0.35), 0 0 4px rgba(0,230,138,0.5)',
+        'glow-sm': '0 0 12px rgba(0, 229, 255, 0.24)',
+        'glow-md': '0 0 26px rgba(0, 229, 255, 0.30), 0 0 4px rgba(84, 244, 255, 0.42)',
         'glow-lg':
-          '0 0 48px rgba(0, 230, 138, 0.40), 0 0 8px rgba(0, 230, 138, 0.55)',
-        'inset-edge': 'inset 0 0 0 1px rgba(0,230,138,0.18)',
+          '0 0 52px rgba(0, 229, 255, 0.34), 0 0 8px rgba(84, 244, 255, 0.48)',
+        'inset-edge': 'inset 0 0 0 1px rgba(0,229,255,0.18)',
         'glass':
           '0 1px 0 0 rgba(255,255,255,0.04) inset, 0 0 0 1px rgba(255,255,255,0.04), 0 24px 60px -20px rgba(0,0,0,0.65)',
       },
@@ -82,7 +82,15 @@ const config: Config = {
         display: ['"Space Grotesk"', 'InterVariable', 'sans-serif'],
       },
       letterSpacing: {
-        brand: '0.22em',
+        brand: '0.2em',
+      },
+      fontSize: {
+        'heading-1': ['clamp(2.5rem, 9vw, 6.5rem)', { lineHeight: '0.95', letterSpacing: '-0.05em' }],
+        'heading-2': ['clamp(2rem, 6vw, 4rem)', { lineHeight: '1', letterSpacing: '-0.04em' }],
+        'heading-3': ['clamp(1.5rem, 4vw, 2.5rem)', { lineHeight: '1.08', letterSpacing: '-0.03em' }],
+        body: ['1rem', { lineHeight: '1.65' }],
+        'body-sm': ['0.875rem', { lineHeight: '1.55' }],
+        caption: ['0.75rem', { lineHeight: '1.45', letterSpacing: '0.03em' }],
       },
       borderRadius: {
         xl: '0.875rem',
@@ -100,8 +108,8 @@ const config: Config = {
       },
       keyframes: {
         'pulse-glow': {
-          '0%, 100%': { boxShadow: '0 0 0 0 rgba(0,230,138,0.0)' },
-          '50%': { boxShadow: '0 0 32px 4px rgba(0,230,138,0.45)' },
+          '0%, 100%': { boxShadow: '0 0 0 0 rgba(0,229,255,0.0)' },
+          '50%': { boxShadow: '0 0 32px 4px rgba(0,229,255,0.36)' },
         },
         'scan-line': {
           '0%': { transform: 'translateY(-100%)' },

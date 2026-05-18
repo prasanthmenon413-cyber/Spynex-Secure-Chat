@@ -1,16 +1,13 @@
 import { type PropsWithChildren } from 'react';
 
-import { AmbientGlow } from '@ui/AmbientGlow';
-import { TopBar } from '@ui/TopBar';
+import { AmbientBackdrop, ResponsiveFrame, TopBar } from '@layouts';
 
 export function AppShell({ children }: PropsWithChildren) {
   return (
-    <div className="relative isolate flex min-h-dvh w-full flex-col overflow-hidden bg-ink-0">
-      <AmbientGlow />
+    <div className="app-height relative isolate flex w-full flex-col overflow-hidden bg-background">
+      <AmbientBackdrop />
       <TopBar />
-      <main className="relative z-10 flex-1 safe-px">
-        <div className="mx-auto h-full w-full max-w-screen-2xl">{children}</div>
-      </main>
+      <ResponsiveFrame>{children}</ResponsiveFrame>
     </div>
   );
 }

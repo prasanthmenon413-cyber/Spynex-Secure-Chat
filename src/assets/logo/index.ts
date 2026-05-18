@@ -1,2 +1,2 @@
-export { default as iconPng } from './spynex-icon.png';
-export { default as wordmarkPng } from './spynex-wordmark.png';
+export { default as iconPng } from './qyvex-icon.png';
+export { default as wordmarkPng } from './qyvex-wordmark.png';
